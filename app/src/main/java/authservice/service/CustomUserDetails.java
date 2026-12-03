@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-public class CustomUserDetails extends UserInfo implements UserDetails {
+public class CustomUserDetails implements UserDetails {
     private String username;
     private String password;
 
@@ -19,13 +19,14 @@ public class CustomUserDetails extends UserInfo implements UserDetails {
     public CustomUserDetails(UserInfo byUsername){
         this.username=byUsername.getUsername();
         this.password=byUsername.getPassword();
-        List<GrantedAuthority> grantedAuthorities = new ArrayList<>();
 
-        for(UserRole role:byUsername.getRoles()){
+        List<GrantedAuthority> auths = new ArrayList<>();
+
+        for (UserRole role : byUsername.getRoles()) {
             auths.add(new SimpleGrantedAuthority(role.getName().toUpperCase()));
         }
 
-        this.authorities=auths;
+        this.authorities = auths;
     }
 
     @Override
